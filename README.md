@@ -33,7 +33,7 @@ prompt, model or retrieval change can't lower quality without a red check.**
 |---|---|
 | **Problem** | Two AI assistants, each with its own eval scripts and report format. A cheaper model, a new prompt or a retrieval setting can lower quality, and nothing would say so before staff notice. |
 | **Solution** | An installable harness (`hoteleval`): 195 labelled cases in one schema (181 in stage 3, 14 added in stage 4), plus Stage 9's 180, the projects' own metric code at pinned commits, Wilson intervals, run consistency, regression gates in both projects' CI, a judge calibrated against human labels, and a read-only dashboard. |
-| **Quality (measured)** | Reproduces both projects' published numbers from their recordings. Fresh re-runs at the pinned commits pass their gates. A realistic bad change (top-k 5 → 2) was **caught** in recorded and live mode, naming q13 and q35. Judge vs 70 hand labels in two blind rounds (round 2 enriched with failures): best **kappa 0.29** overall (tone 0.51, clarity 0.23, completeness 0.00), so **no judge metric is trusted**, reported as a score or gated. **v1.2.0 (stage 4):** latency and cost budgets gated in CI; the harness measured the four backlog fixes before → after (stage 1 held-out 67% → 85%, stage 2 wrong-hotel 0/6 → 6/6) and gates the new releases; the previous releases fail against the new baselines. 92 tests, 93% coverage. |
+| **Quality (measured)** | Reproduces both projects' published numbers from their recordings. Fresh re-runs at the pinned commits pass their gates. A realistic bad change (top-k 5 → 2) was **caught** in recorded and live mode, naming q13 and q35. Judge vs 70 hand labels in two blind rounds (round 2 enriched with failures): best **kappa 0.29** overall (tone 0.51, clarity 0.23, completeness 0.00), so **no judge metric is trusted**, reported as a score or gated. **v1.2.0 (stage 4):** latency and cost budgets gated in CI; the harness measured the four backlog fixes before → after (stage 1 held-out answers 67% → 85%, stage 2 wrong-inbox emails answered for the right hotel 0/6 → 6/6) and gates the new releases; the previous releases fail against the new baselines. 108 tests on main, 93% coverage. |
 | **Cost (measured)** | The dashboard and CI gates make no API calls ($0). A full live re-run of both projects: $0.29. Whole stage 3 API spend: $0.41. |
 | **Projected value** | ~$26K/yr net for the two assistants (range $1.5K–$68K), mostly engineer time per change ([assumptions](docs/BUSINESS_CASE.md)) |
 
@@ -275,7 +275,7 @@ eval-harness/
 ├── judge/                  # judge cache, verdicts, calibration.json
 ├── labels/                 # calibration items (2 rounds, 70) and the owner's labels
 ├── scripts/                # import, vendor sync, added cases, rescore, business case, video
-├── tests/                  # 87 tests
+├── tests/                  # 108 tests on main (87 at v1.0.0)
 └── docs/                   # plan, architecture, decisions, business case, demo script, checklists
 ```
 
@@ -341,11 +341,11 @@ secrets. Every push redeploys it.
 
 ## Testing and quality
 
-87 tests at 93% coverage: the schema, every metric passing and failing, statistics, kappa, gates, adapters, the
+108 tests on main at 93% coverage (87 at v1.0.0): the schema, every metric passing and failing, statistics, kappa, gates, adapters, the
 runner, reports, the judge with a fake client, the CLI and every dashboard page (Streamlit AppTest). CI: ruff lint
 and format, pip-audit, coverage ≥ 90%, recorded-mode gates and a re-score of every saved report.
 
-<details><summary>Test run (real)</summary>
+<details><summary>Test run (real, v1.0.0 screenshot)</summary>
 
 <img src="docs/images/tests.png" alt="pytest: 87 passed, total coverage 93%" width="760">
 </details>
