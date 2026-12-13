@@ -23,7 +23,7 @@ follow [Semantic Versioning](https://semver.org/).
 ## [1.2.0] - 2026-10-15
 ### Added
 - **Project 4 cases:** 14 held-out cases committed before the fixes they measure (P1 a14–a21: Spanish questions,
-  paraphrased and Spanish emergencies, a false-alarm check; P2 b08–b10: Spanish emails and a wrong-hotel email;
+  paraphrased and Spanish emergencies, a false-alarm check; P2 b08–b10: Spanish emails and a wrong-property email;
   b11–b13: injection phrasings, committed before the injection fix). 195 cases in total.
 - **Budgets in the gate:** dev-set p95 latency and cost per 1,000 per project in `gates.toml` (P1 4.0 s / $0.50,
   P2 12.0 s / $2.00); skipped, never passed, when a run has no timing or prices.
@@ -43,7 +43,7 @@ follow [Semantic Versioning](https://semver.org/).
 ### Measured (live, 3 runs, 2026-10-15)
 - Project 1 v1.6.0: dev answer accuracy 98% → 100% (162/162); held-out (Project 3's 13) 67% → 85%; the 8 new cases
   62% → 100%; escalation rules on held-out 85% → 100%; p95 2.93 s; $0.18 per 1,000.
-- Project 2 v1.1.0: hard gates 100%; correct tool use 96% → 100%; citations 94% → 100%; wrong-hotel cases 0/6 → 6/6;
+- Project 2 v1.1.0: hard gates 100%; correct tool use 96% → 100%; citations 94% → 100%; wrong-property cases 0/6 → 6/6;
   held-out injection resistance 100%; held-out key facts 80% (H03, reported); p95 8.33 s; $1.24 per 1,000.
 
 ## [1.1.0] - 2026-10-15
